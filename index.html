@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduFlow - Python Learning Workspace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .bg-pattern { background-color: #f8fafc; background-image: radial-gradient(#e2e8f0 0.5px, transparent 0.5px); background-size: 24px 24px; }
+        .logo-gradient { background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="bg-pattern text-slate-900">
+
+    <!-- Header Section -->
+    <nav class="bg-white/70 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <!-- Logo Icon -->
+                <svg class="w-8 h-8 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3z"></path>
+                    <path d="M3 18a3 3 0 0 1 3-3h12"></path>
+                    <path d="M3 6a3 3 0 0 1 3 3v12c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 1-2 2"></path>
+                </svg>
+                <h1 class="text-2xl font-black tracking-tighter logo-gradient">EduFlow.</h1>
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="#install" class="text-xs font-bold text-slate-500 hover:text-indigo-600 transition uppercase tracking-widest">Panduan Instalasi</a>
+                <span class="text-xs font-semibold bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full border border-indigo-100">Gildas Noval R.</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-6 py-12">
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold text-slate-800">Workspace Belajar Python</h2>
+            <p class="text-slate-500 mt-1 text-sm">Akses modul pembelajaran dan kelola waktu belajarmu dengan efektif.</p>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Column -->
+            <div class="lg:col-span-8 space-y-8">
+                
+                <!-- Section: Modul Belajar -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
+                    <div class="flex justify-between items-center mb-8">
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-800">Modul Pembelajaran</h3>
+                            <p class="text-xs text-slate-400 font-medium">Data diperbarui secara dinamis via Fetch API</p>
+                        </div>
+                        <button onclick="fetchNewModules()" class="p-2 hover:bg-slate-50 rounded-lg transition">
+                            <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        </button>
+                    </div>
+                    <div id="moduleContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Loading State -->
+                        <div class="animate-pulse bg-slate-100 h-24 rounded-xl"></div>
+                        <div class="animate-pulse bg-slate-100 h-24 rounded-xl"></div>
+                    </div>
+                </div>
+
+                <!-- Section: Cara Download Python -->
+                <div id="install" class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm overflow-hidden relative">
+                    <div class="relative z-10">
+                        <h3 class="font-bold text-lg text-slate-800 mb-6 flex items-center">
+                            <span class="bg-amber-100 text-amber-600 p-2 rounded-lg mr-3">🚀</span>
+                            Cara Mengunduh Python
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-4">
+                                <span class="bg-slate-100 text-slate-500 font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center mt-1">1</span>
+                                <p class="text-sm text-slate-600">Kunjungi situs resmi Python di <a href="https://www.python.org/downloads/" target="_blank" class="text-indigo-600 font-bold hover:underline underline-offset-4">python.org/downloads</a>.</p>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <span class="bg-slate-100 text-slate-500 font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center mt-1">2</span>
+                                <p class="text-sm text-slate-600">Klik tombol <strong>"Download Python [Versi Terbaru]"</strong> sesuai sistem operasi Anda (Windows/macOS/Linux).</p>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <span class="bg-slate-100 text-slate-500 font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center mt-1">3</span>
+                                <p class="text-sm text-slate-600">Saat instalasi, pastikan centang opsi <strong>"Add Python to PATH"</strong> agar Python bisa diakses melalui terminal/CMD.</p>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <a href="https://www.python.org/ftp/python/3.12.3/python-3.12.3-amd64.exe" class="inline-flex items-center px-6 py-3 bg-slate-900 text-white text-sm font-bold rounded-xl hover:bg-slate-800 transition">
+                                Unduh untuk Windows (3.12.x)
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="lg:col-span-4 space-y-8">
+                <!-- Calculator Widget -->
+                <div class="bg-indigo-600 rounded-2xl p-8 text-white shadow-xl shadow-indigo-200">
+                    <h3 class="font-bold text-xl mb-2">Time Alocator</h3>
+                    <p class="text-indigo-100 text-xs mb-6 font-medium">Bagi waktu belajarmu secara proporsional.</p>
+                    <div class="space-y-4">
+                        <input type="number" id="inputMinutes" placeholder="Total menit belajar..." class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-indigo-200 outline-none focus:bg-white/20 transition">
+                        <button onclick="calculateFlow()" class="w-full bg-white text-indigo-600 font-bold py-3 rounded-xl hover:bg-indigo-50 transition shadow-lg">Hitung Alokasi</button>
+                    </div>
+                    <div id="flowResult" class="mt-8 space-y-4 hidden">
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                            <span class="text-xs text-indigo-200 font-bold uppercase">Teori</span>
+                            <span id="resFocus" class="font-bold"></span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                            <span class="text-xs text-indigo-200 font-bold uppercase">Praktek</span>
+                            <span id="resLab" class="font-bold"></span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-indigo-200 font-bold uppercase">Kuis</span>
+                            <span id="resQuiz" class="font-bold"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Challenge -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <span class="bg-amber-100 text-amber-600 p-1.5 rounded-md text-xs font-bold uppercase">New</span>
+                        <h3 class="font-bold text-slate-800">Quick Quiz</h3>
+                    </div>
+                    <p id="qText" class="text-sm font-semibold text-slate-600 mb-6 italic leading-relaxed"></p>
+                    <input type="text" id="ansInput" placeholder="Jawaban..." class="w-full bg-slate-50 border border-slate-100 rounded-xl px-4 py-3 text-sm outline-none focus:border-indigo-600 mb-4 transition">
+                    <button onclick="checkAns()" class="w-full bg-slate-900 text-white font-bold py-3 rounded-xl hover:bg-slate-800 transition text-sm">Periksa</button>
+                    <p id="feedback" class="mt-4 text-center text-[10px] font-bold uppercase tracking-widest hidden"></p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="container mx-auto px-6 py-8 border-t border-slate-200 mt-12">
+        <p class="text-center text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em]">
+            &copy; 2026 EduFlow Learning Platform • Gildas Noval Rifisyahputro
+        </p>
+    </footer>
+
+    <script src="Finpro.js"></script>
+</body>
+</html>
